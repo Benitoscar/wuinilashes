@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wuinilashes | Extensiones de pestañas en Heredia</title>
+  <meta name="description" content="Wuinilashes ofrece extensiones de pestañas, laminado de cejas y servicios de belleza en San Francisco de Heredia, cerca de Mall Oxígeno." />
+  <style>
+    :root {
+      --pink: #f7b6c8;
+      --rose: #e99aad;
+      --soft-pink: #fff1f5;
+      --cream: #fffaf6;
+      --brown: #6f4e4e;
+      --dark: #3b2f32;
+      --white: #ffffff;
+      --shadow: 0 18px 40px rgba(111, 78, 78, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--cream), var(--soft-pink));
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 250, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(233, 154, 173, 0.25);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: var(--brown);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--rose));
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--brown);
+    }
+
+    .hero {
+      padding: 86px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--brown);
+      border: 1px solid rgba(233, 154, 173, 0.35);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(233, 154, 173, 0.15);
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.02;
+      color: var(--brown);
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 620px;
+      color: #5f4b4f;
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), #d87f98);
+      color: var(--white);
+      box-shadow: 0 14px 30px rgba(216, 127, 152, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--brown);
+      border: 1px solid rgba(233, 154, 173, 0.45);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 460px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe0e9, #fff7f1);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .beauty-visual {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.9) 0 18%, transparent 19%),
+        radial-gradient(circle at 50% 50%, rgba(233,154,173,0.18) 0 46%, transparent 47%),
+        linear-gradient(135deg, #f9c1d0, #fff2e8);
+      display: grid;
+      place-items: center;
+    }
+
+    .eye {
+      width: 72%;
+      height: 34%;
+      background: var(--white);
+      border-radius: 100% 100% 80% 80%;
+      position: relative;
+      box-shadow: inset 0 -10px 25px rgba(233, 154, 173, 0.18);
+    }
+
+    .eye::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #2f2528 0 35%, #7d5a60 36% 62%, #f1d6dc 63% 100%);
+    }
+
+    .lashes {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: -28px;
+      height: 44px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lashes span {
+      width: 3px;
+      height: 42px;
+      background: var(--dark);
+      border-radius: 999px;
+      transform-origin: bottom;
+    }
+
+    .lashes span:nth-child(1) { transform: rotate(-38deg); height: 30px; }
+    .lashes span:nth-child(2) { transform: rotate(-28deg); height: 38px; }
+    .lashes span:nth-child(3) { transform: rotate(-16deg); height: 43px; }
+    .lashes span:nth-child(4) { transform: rotate(-6deg); height: 48px; }
+    .lashes span:nth-child(5) { transform: rotate(6deg); height: 48px; }
+    .lashes span:nth-child(6) { transform: rotate(16deg); height: 43px; }
+    .lashes span:nth-child(7) { transform: rotate(28deg); height: 38px; }
+    .lashes span:nth-child(8) { transform: rotate(38deg); height: 30px; }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #6b585c;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(233, 154, 173, 0.3);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(111, 78, 78, 0.08);
+    }
+
+    .card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: var(--soft-pink);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      color: var(--brown);
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .card p {
+      color: #6b585c;
+      font-size: 15px;
+    }
+
+    .info-band {
+      background: var(--white);
+      border-radius: 34px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(233, 154, 173, 0.25);
+    }
+
+    .info-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .info-item strong {
+      color: var(--brown);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, #f9c1d0, #fff6ed);
+      border-radius: 38px;
+      padding: 56px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta h2 {
+      color: var(--brown);
+      font-size: clamp(30px, 4vw, 48px);
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      max-width: 680px;
+      margin: 0 auto 26px;
+      color: #5f4b4f;
+    }
+
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      color: #7a6569;
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .info-band {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-card {
+        min-height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Wuinilashes inicio">
+        <span class="brand-mark">W</span>
+        <span>Wuinilashes</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">✨ Belleza natural para tu mirada</div>
+          <h1>Extensiones de pestañas en San Francisco de Heredia</h1>
+          <p>
+            En Wuinilashes realzamos tu mirada con servicios profesionales de extensiones de pestañas,
+            laminado de cejas y atención personalizada en un ambiente cómodo, delicado y femenino.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://wa.me/50687431921" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+            <a class="btn btn-secondary" href="#servicios">Ver servicios</a>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Ilustración de pestañas">
+          <div class="beauty-visual">
+            <div class="eye">
+              <div class="lashes" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <div class="section-title">
+          <h2>Nuestros servicios</h2>
+          <p>Servicios pensados para resaltar tu belleza con un acabado limpio, femenino y natural.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">👁️</div>
+            <h3>Extensiones clásicas</h3>
+            <p>Ideal para un resultado natural y elegante, perfecto para uso diario.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💖</div>
+            <h3>Volumen y efecto personalizado</h3>
+            <p>Diseño de mirada según tu estilo, forma de ojo y preferencia de intensidad.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🌸</div>
+            <h3>Laminado de cejas</h3>
+            <p>Cejas más definidas, ordenadas y con efecto más limpio por más tiempo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ubicacion">
+      <div class="container">
+        <div class="info-band">
+          <div>
+            <h2 style="color: var(--brown); font-size: 34px; margin-bottom: 18px;">Información del negocio</h2>
+            <div class="info-item">
+              <span>📍</span>
+              <div>
+                <strong>Ubicación</strong>
+                <p>San Francisco de Heredia, cerca de Mall Oxígeno.</p>
+              </div>
+            </div>
+            <div class="info-item">
+              <span>📲</span>
+              <div>
+                <strong>Reservas</strong>
+                <p>Agenda tu cita por WhatsApp y te ayudamos con la información de servicios y disponibilidad.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h2 style="color: var(--brown); font-size: 34px; margin-bottom: 18px;">Atención personalizada</h2>
+            <p style="color: #6b585c;">
+              Te orientamos para elegir el estilo que mejor se adapte a tu mirada. Nuestro objetivo es que te sientas segura,
+              cómoda y hermosa con un resultado profesional.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="cta">
+          <h2>Agenda tu cita</h2>
+          <p>
+            Escríbenos para consultar precios, disponibilidad o recomendaciones antes de reservar tu servicio.
+          </p>
+          <div class="actions" style="justify-content:center;">
+            <a class="btn btn-primary" href="https://wa.me/50687431921" target="_blank" rel="noopener">WhatsApp 8743-1921</a>
+            <a class="btn btn-secondary" href="https://www.instagram.com/wuinilashes" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Wuinilashes. Servicios de belleza en Heredia, Costa Rica.</p>
+    </div>
+  </footer>
+</body>
+</html>
